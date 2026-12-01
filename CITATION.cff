@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use God Hand, please cite the paper."
+title: "God Hand: A Host-Side Intervention Architecture for Detecting and Containing Nested-Hypervisor Abuse in KVM"
+authors:
+  - family-names: Seals
+    given-names: Laila Star
+    affiliation: Lewis Seals Publishing L3C
+version: 1.0.0
+date-released: 2026-12-01
+license: Apache-2.0

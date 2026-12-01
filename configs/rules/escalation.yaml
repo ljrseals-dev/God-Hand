@@ -1,0 +1,26 @@
+version: 1
+ladders:
+  default:
+    steps:
+      - {action: enhanced_logging, min_score: 15, dwell_s: 30, rollback_after_s: 300}
+      - {action: throttle, min_score: 35, dwell_s: 60, params: {cpu_pct: 50}}
+      - {action: snapshot, min_score: 50, dwell_s: 30}
+      - {action: freeze, min_score: 70, dwell_s: 60, requires_human: true}
+      - {action: revoke_nested, min_score: 80, dwell_s: 30, requires_human: true}
+      - {action: terminate, min_score: 92, dwell_s: 60, requires_human: true}
+  production_strict:
+    steps:
+      - {action: enhanced_logging, min_score: 10, dwell_s: 15}
+      - {action: snapshot, min_score: 45, dwell_s: 20}
+      - {action: freeze, min_score: 65, dwell_s: 30, requires_human: true}
+      - {action: terminate, min_score: 88, dwell_s: 30, requires_human: true}
+  malware_lab:
+    steps:
+      - {action: snapshot, min_score: 40, dwell_s: 15}
+      - {action: freeze, min_score: 85, dwell_s: 60, requires_human: true}
+      - {action: terminate, min_score: 97, dwell_s: 60, requires_human: true}
+  mobile_analysis:
+    steps:
+      - {action: enhanced_logging, min_score: 15}
+      - {action: snapshot, min_score: 50, dwell_s: 15}
+      - {action: freeze, min_score: 80, dwell_s: 30, requires_human: true}

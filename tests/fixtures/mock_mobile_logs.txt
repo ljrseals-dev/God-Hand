@@ -1,0 +1,4 @@
+{"timestamp": 1690000000, "type": "paging", "tmsi": "0x1234", "rssi": -80}
+{"timestamp": 1690000001, "type": "paging", "imsi": "310150123456789", "rssi": -45, "cell_id": "fake_123"}
+{"timestamp": 1690000002, "type": "rat_change", "from": "5G", "to": "2G"}
+{"timestamp": 1690000003, "type": "sms", "length": 200, "payload": "06050404"}

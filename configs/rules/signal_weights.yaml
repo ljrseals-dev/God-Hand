@@ -1,0 +1,15 @@
+version: 1
+weights:
+  vm_exit_burst:               {base: 20, cap: 30, decay_s: 30}
+  vm_exit_elevated:            {base: 10, cap: 15, decay_s: 60}
+  ept_exit_with_nested:        {base: 20, cap: 25, decay_s: 60}
+  unauthorized_nested:         {base: 50, cap: 60, decay_s: 0}
+  oracle_flag:                 {base: 40, cap: 50, decay_s: 0}
+  kasan_report:                {base: 70, cap: 80, decay_s: 0}
+  repeated_sensitive_mismatch: {base: 30, cap: 40, decay_s: 120}
+  telemetry_loss:              {base: 20, cap: 30, decay_s: 30}
+  mobile_imsi_paging:          {base: 80, cap: 90, decay_s: 0}
+  mobile_downgrade:            {base: 60, cap: 70, decay_s: 0}
+  mobile_sms_anomaly:          {base: 50, cap: 60, decay_s: 0}
+  mobile_cell_change:          {base: 40, cap: 50, decay_s: 30}
+  mobile_rssi_anomaly:         {base: 30, cap: 40, decay_s: 60}

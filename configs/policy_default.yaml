@@ -1,0 +1,8 @@
+version: 1
+mode: monitor
+default_workload: dev_sandbox
+thresholds: {enhanced_logging: 15, throttle: 35, snapshot: 50, freeze: 70, revoke_nested: 80, terminate: 92}
+windows: {score_decay_half_life_s: 60, high_fidelity_duration_s: 300, cooldown_after_action_s: 120}
+limits: {max_events_per_second: 200000, telemetry_overflow_as_signal: true, max_forensic_size_mb: 2048}
+high_impact_actions: [freeze, revoke_nested, terminate]
+audit: {log_every_decision: true, hash_chain: true, require_operator_id: true}

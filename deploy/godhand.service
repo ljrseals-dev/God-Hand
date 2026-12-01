@@ -1,0 +1,15 @@
+[Unit]
+Description=God Hand defensive intervention daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/godhand/.venv/bin/godhand run --config-root /etc/godhand --workload research_nested --source ebpf --bpf-source /opt/godhand/ebpf/telemetry_bcc.c --mode monitor --forensics /var/lib/godhand/forensics.jsonl
+Restart=on-failure
+User=root
+NoNewPrivileges=true
+ProtectHome=true
+ReadWritePaths=/var/lib/godhand
+
+[Install]
+WantedBy=multi-user.target

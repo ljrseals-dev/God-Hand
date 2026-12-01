@@ -1,0 +1,6 @@
+workload: mobile_analysis
+extends: policy_default
+authorization: {requires_explicit_grant: true, grant_ttl_s: 28800, isolated_network: true}
+baseline: {exit_rate_per_sec: 100000}
+thresholds: {enhanced_logging: 15, throttle: 40, snapshot: 50, freeze: 80, revoke_nested: 90, terminate: 97}
+signal_weights: {mobile_imsi_paging: 80, mobile_downgrade: 60, mobile_sms_anomaly: 50, mobile_cell_change: 40, mobile_rssi_anomaly: 30}

@@ -1,0 +1,6 @@
+workload: production_tenant
+extends: policy_default
+authorization: {requires_explicit_grant: true, grant_ttl_s: 3600, requires_operator_approval: true}
+baseline: {exit_rate_per_sec: 50000, exit_burst_multiplier: 3, nested_vmcs_per_minute: 0, ept_updates_per_minute: 50, shadow_mismatch_per_minute: 2}
+thresholds: {enhanced_logging: 10, throttle: 30, snapshot: 45, freeze: 65, revoke_nested: 75, terminate: 88}
+signal_weights: {vm_exit_burst: 20, vm_exit_elevated: 12, ept_exit_with_nested: 25, unauthorized_nested: 60, oracle_flag: 50, kasan_report: 80, repeated_sensitive_mismatch: 40, telemetry_loss: 30}

@@ -1,0 +1,7 @@
+version: 1
+# Suppression is narrow: predicates must be host-verifiable. Never a blanket bypass.
+rules:
+  - {id: sup-authorized-nested, when: {authorization: "true"}, suppresses: [unauthorized_nested], requires: [per_session_token_valid], expires_with: grant_ttl}
+  - {id: sup-dev-burst, when: {workload: dev_sandbox, within_grant_ttl: "true"}, suppresses: [vm_exit_burst], max_consecutive_windows: 4}
+  - {id: sup-malware-snapshot, when: {workload: malware_analysis, snapshot_present: "true"}, suppresses: [snapshot], never_suppresses: [kasan_report, oracle_flag, unauthorized_nested]}
+  - {id: sup-operator-approved, when: {approved_by_operator: "true"}, suppresses: [throttle, freeze], never_suppresses: [kasan_report, oracle_flag], requires: [operator_id, approval_ticket]}

@@ -1,0 +1,6 @@
+workload: dev_sandbox
+extends: policy_default
+authorization: {requires_explicit_grant: true, grant_ttl_s: 28800}
+baseline: {exit_rate_per_sec: 80000, exit_burst_multiplier: 6, nested_vmcs_per_minute: 60, ept_updates_per_minute: 300, shadow_mismatch_per_minute: 20}
+thresholds: {enhanced_logging: 25, throttle: 55, snapshot: 65, freeze: 80, revoke_nested: 88, terminate: 95}
+signal_weights: {vm_exit_burst: 15, vm_exit_elevated: 8, ept_exit_with_nested: 10, unauthorized_nested: 40, oracle_flag: 40, kasan_report: 60, repeated_sensitive_mismatch: 25, telemetry_loss: 20}

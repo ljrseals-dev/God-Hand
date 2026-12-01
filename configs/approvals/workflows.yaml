@@ -1,0 +1,5 @@
+version: 1
+workflows:
+  freeze:        {requires_roles: [oncall_sre, security_lead], channels: [pagerduty, slack_security], max_decision_time_s: 300, on_timeout: snapshot, audit_fields: [operator_id, ticket, justification]}
+  revoke_nested: {requires_roles: [security_lead], channels: [pagerduty], max_decision_time_s: 600, on_timeout: snapshot, audit_fields: [operator_id, ticket, justification]}
+  terminate:     {requires_roles: [security_lead, incident_commander], channels: [pagerduty, phone], max_decision_time_s: 900, on_timeout: freeze, audit_fields: [operator_id, ticket, justification, postmortem_link]}

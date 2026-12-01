@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "godhand"
+version = "1.0.0"
+description = "Host-side defensive intervention architecture for KVM nested-virtualization abuse"
+readme = "README.md"
+authors = [{ name = "Lewis Seals Publishing L3C" }, { name = "Laila Star Seals" }]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+ebpf = ["bcc>=0.29"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+godhand = "god_hand.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["god_hand*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

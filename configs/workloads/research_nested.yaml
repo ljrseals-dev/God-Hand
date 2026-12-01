@@ -1,0 +1,6 @@
+workload: research_nested
+extends: policy_default
+authorization: {requires_explicit_grant: true, grant_ttl_s: 14400, per_session_token: true}
+baseline: {exit_rate_per_sec: 150000, exit_burst_multiplier: 8, nested_vmcs_per_minute: 200, ept_updates_per_minute: 1500, shadow_mismatch_per_minute: 100}
+thresholds: {enhanced_logging: 15, throttle: 50, snapshot: 45, freeze: 78, revoke_nested: 85, terminate: 94}
+signal_weights: {vm_exit_burst: 10, vm_exit_elevated: 6, ept_exit_with_nested: 12, unauthorized_nested: 45, oracle_flag: 45, kasan_report: 70, repeated_sensitive_mismatch: 30, telemetry_loss: 20, mobile_imsi_paging: 80, mobile_downgrade: 60, mobile_sms_anomaly: 50}
