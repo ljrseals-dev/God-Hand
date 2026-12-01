@@ -363,4 +363,4 @@ Nested virtualization is a powerful capability that creates a complex security s
 
 ---
 
-*Copyright 2026 Laila Star Seals and Lewis Seals Publishing L3C. Paper text: CC BY 4.0 (suggested). Code: Apache-2.0 (suggested).*
+*Copyright 2026 Laila Star Seals and Lewis Seals Publishing L3C. Paper text: CC BY 4.0 (suggested). Code: MIT.*

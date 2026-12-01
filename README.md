@@ -65,5 +65,5 @@ docs/            paper, architecture, operations, ethics
 
 ## License
 
-Apache-2.0 intended: add the full LICENSE text (GitHub's license picker does this).
-See [docs/ETHICS.md](docs/ETHICS.md) for the defensive-use conditions.
+MIT. See [LICENSE](LICENSE).
+The MIT license does not restrict use; see [docs/ETHICS.md](docs/ETHICS.md) for the project's defensive-use expectations.
